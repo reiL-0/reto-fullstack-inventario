@@ -2,17 +2,26 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
 const mongoose = require('mongoose');
 const { notFound, errorHandler } = require('./middleware/error');
 
 const app = express();
+app.set('trust proxy', 1); // Render/Heroku están detrás de un proxy (IP real para el rate limit)
+app.use(helmet());          // cabeceras de seguridad (CSP, no-sniff, etc.)
 app.use(cors());
-app.use(express.json());
-app.use(express.static(path.join(__dirname, '../frontend')));
+app.use(express.json({ limit: '10kb' }));
 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/products'));
+app.use('/api/currency', require('./routes/currency'));
 app.use('/api', notFound);
+
+// Frontend React compilado (npm run build). Cualquier otra ruta devuelve index.html (React Router decide).
+const dist = path.join(__dirname, '../frontend/dist');
+app.use(express.static(dist));
+app.get('*', (req, res, next) => res.sendFile(path.join(dist, 'index.html'), (e) => e && next()));
+
 app.use(errorHandler);
 
 module.exports = app;

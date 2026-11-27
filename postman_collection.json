@@ -1,0 +1,297 @@
+{
+  "info": {
+    "name": "Reto Inventario API (final)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "https://reto-fullstack-inventario.onrender.com"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Registro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Demo\",\n  \"email\": \"demo@example.com\",\n  \"password\": \"123456\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json(); if (j.token) pm.collectionVariables.set('token', j.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Login (guarda el token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"demo@example.com\",\n  \"password\": \"123456\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json(); if (j.token) pm.collectionVariables.set('token', j.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2b. Mi perfil (GET /me)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base}}/api/auth/me"
+      }
+    },
+    {
+      "name": "3. Listar productos (paginado)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/products?page=1&limit=5"
+      }
+    },
+    {
+      "name": "3b. Filtrar: buscar + rango de precio + orden",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/products?q=cua&minPrecio=1&maxPrecio=50&sort=-precio"
+      }
+    },
+    {
+      "name": "4. Crear producto (guarda el id)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base}}/api/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Teclado\",\n  \"descripcion\": \"Mecánico\",\n  \"precio\": 450,\n  \"stock\": 10\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json(); if (j._id) pm.collectionVariables.set('id', j._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Ver un producto",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/products/{{id}}"
+      }
+    },
+    {
+      "name": "6. Editar producto",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base}}/api/products/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"precio\": 399,\n  \"stock\": 8\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Eliminar producto",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base}}/api/products/{{id}}"
+      }
+    },
+    {
+      "name": "8. Crear SIN token (debe dar 401)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"nombre\": \"x\", \"precio\": 1 }"
+        }
+      }
+    },
+    {
+      "name": "9. Convertir moneda (API externa)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/currency/convert?amount=10&from=USD&to=COP"
+      }
+    },
+    {
+      "name": "10. Monedas disponibles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/currency/codes"
+      }
+    },
+    {
+      "name": "11. [admin] Listar usuarios",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base}}/api/auth/users"
+      }
+    },
+    {
+      "name": "12. [admin] Cambiar rol",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base}}/api/auth/users/<ID_USUARIO>/rol",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rol\": \"admin\"\n}"
+        }
+      }
+    },
+    {
+      "name": "13. Seguridad: inyección NoSQL en login (debe dar 401)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": {\n    \"$gt\": \"\"\n  },\n  \"password\": {\n    \"$gt\": \"\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "14. Seguridad: precio inválido (debe dar 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{base}}/api/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"X\",\n  \"precio\": -5\n}"
+        }
+      }
+    }
+  ]
+}

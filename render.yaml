@@ -3,10 +3,14 @@ services:
     name: reto-fullstack-inventario
     runtime: node
     plan: free
-    buildCommand: npm install
+    # Instala dependencias (incluye las de desarrollo: Vite/React) y compila el frontend
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
+    healthCheckPath: /api/products?limit=1
     envVars:
       - key: MONGO_URI
-        sync: false        # lo escribes tú en Render (cadena de Atlas)
+        sync: false         # lo escribes tú en Render (cadena de Atlas)
       - key: JWT_SECRET
         generateValue: true # Render genera un secreto aleatorio
+      - key: ADMIN_EMAIL
+        sync: false         # correo que obtendrá rol admin al registrarse

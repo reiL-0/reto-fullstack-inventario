@@ -1,12 +1,15 @@
 {
   "name": "reto-fullstack",
   "version": "1.0.0",
-  "description": "Reto fase 1: API REST (Express + MongoDB + JWT) con frontend HTML/CSS/JS - Gestor de inventario",
+  "description": "Reto final: API REST (Express + MongoDB + JWT con roles) y frontend React - Gestor de inventario",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
     "dev": "node --watch backend/server.js",
-    "test": "node backend/test.js"
+    "dev:front": "vite",
+    "debug": "node --inspect backend/server.js",
+    "build": "vite build",
+    "test": "jest --runInBand"
   },
   "license": "ISC",
   "dependencies": {
@@ -14,10 +17,31 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.5.0"
   },
   "devDependencies": {
-    "mongodb-memory-server": "^10.0.0"
+    "@vitejs/plugin-react": "^6.3.0",
+    "jest": "^30.5.2",
+    "mongodb-memory-server": "^10.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "supertest": "^7.3.2",
+    "vite": "^8.4.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/backend/tests"
+    ],
+    "testMatch": [
+      "**/*.test.js"
+    ]
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
