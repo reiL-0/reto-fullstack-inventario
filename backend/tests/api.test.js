@@ -16,6 +16,11 @@ describe('Autenticación', () => {
     expect(admin.user.rol).toBe('admin');
     expect(ana.user.rol).toBe('usuario');
   });
+  test('cuenta previa con ADMIN_EMAIL se vuelve admin al iniciar sesión', async () => {
+    await require('../models/User').updateOne({ email: 'admin@x.com' }, { rol: 'usuario' });
+    const r = await api().post('/api/auth/login').send({ email: 'admin@x.com', password: '123456' });
+    expect(r.body.user.rol).toBe('admin');
+  });
   test('email repetido -> 409', async () => {
     expect((await api().post('/api/auth/register').send({ nombre: 'A', email: 'ana@x.com', password: '123456' })).status).toBe(409);
   });

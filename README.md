@@ -104,7 +104,7 @@ La colección `postman_collection.json` incluye todas las peticiones (el login g
 - Contraseñas con hash **bcrypt**; nunca se devuelven en las respuestas.
 - JWT firmado con `JWT_SECRET` (solo HS256), expira en 2 h. Payload: `{ id, nombre, rol }`.
 - `auth` verifica el token; `permit('admin')` restringe por rol; el controlador de productos comprueba que el usuario sea el creador o admin.
-- Nadie puede asignarse un rol al registrarse (el campo `rol` del cuerpo se ignora). El primer admin se define con `ADMIN_EMAIL`; después un admin puede promover a otros. Un admin no puede cambiar su propio rol.
+- Nadie puede asignarse un rol al registrarse (el campo `rol` del cuerpo se ignora). El primer admin se define con `ADMIN_EMAIL` (al registrarse o, si la cuenta ya existía, al iniciar sesión); después un admin puede promover a otros. Un admin no puede cambiar su propio rol.
 - En el frontend, `AuthContext` centraliza la sesión y `RequireAuth` protege rutas. La UI oculta botones según el rol, pero la seguridad real la aplica siempre el backend.
 
 ## Integración de la API externa
