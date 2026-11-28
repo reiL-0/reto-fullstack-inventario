@@ -6,7 +6,8 @@ import { api, useAuth } from '../auth';
 export default function Login({ registro = false }) {
   const { user, login } = useAuth();
   const navigate = useNavigate();
-  const destino = useLocation().state?.from?.pathname || '/productos';
+  const { state } = useLocation();
+  const destino = state?.from?.pathname || '/productos';
   const [form, setForm] = useState({ nombre: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [cargando, setCargando] = useState(false);
@@ -37,7 +38,7 @@ export default function Login({ registro = false }) {
         <p className="error" role="alert">{error}</p>
         <button className="full" disabled={cargando}>{cargando ? 'Enviando…' : registro ? 'Registrarme' : 'Entrar'}</button>
         <p className="switch">
-          {registro ? <>¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link></> : <>¿No tienes cuenta? <Link to="/registro">Regístrate</Link></>}
+          {registro ? <>¿Ya tienes cuenta? <Link to="/login" state={state}>Inicia sesión</Link></> : <>¿No tienes cuenta? <Link to="/registro" state={state}>Regístrate</Link></>}
         </p>
         <p className="switch"><Link to="/productos">Ver catálogo sin iniciar sesión</Link></p>
       </form>

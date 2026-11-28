@@ -5,7 +5,7 @@ Aplicación full stack: API REST con **Node.js + Express + MongoDB (Mongoose)**,
 ## Enlaces de entrega
 - Repositorio GitHub: https://github.com/reiL-0/reto-fullstack-inventario
 - Despliegue en la nube: https://reto-fullstack-inventario.onrender.com
-- Video demostrativo: _(pendiente: pega aquí el enlace del video final)_
+- Video demostrativo: `Video_Demo_Reto_Final.mp4` (incluido en el .zip de entrega)
 
 ## Funcionalidades
 - Registro e inicio de sesión con JWT; sesión persistente en el navegador con cierre automático al expirar el token.
@@ -120,7 +120,7 @@ Se usa **ExchangeRate-API** (`https://open.er-api.com/v6/latest/{BASE}`): REST, 
 - IDs validados antes de consultar; React escapa el contenido mostrado (evita XSS).
 
 ## Pruebas
-`npm test` (Jest + Supertest + MongoDB en memoria, no requiere instalar Mongo): **42 pruebas**.
+`npm test` (Jest + Supertest + MongoDB en memoria, no requiere instalar Mongo): **43 pruebas**.
 - **Unitarias** (`unit.test.js`): middlewares de validación, roles y errores; la integración con la API externa con `fetch` simulado (conversión, caché, validación, API caída).
 - **Funcionales** (`api.test.js`): registro/login, CRUD, permisos creador/admin, filtros, paginación y sección admin.
 - **Seguridad** (`security.test.js`): inyección NoSQL en body y query, regex maliciosa, token con otro secreto, `alg: none`, token expirado, intento de auto-asignarse admin, hash nunca expuesto, JSON mal formado, cuerpo demasiado grande y cabeceras de helmet.
