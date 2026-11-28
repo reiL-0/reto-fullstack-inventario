@@ -5,7 +5,7 @@ Aplicación full stack: API REST con **Node.js + Express + MongoDB (Mongoose)**,
 ## Enlaces de entrega
 - Repositorio GitHub: https://github.com/reiL-0/reto-fullstack-inventario
 - Despliegue en la nube: https://reto-fullstack-inventario.onrender.com
-- Video demostrativo: `Video_Demo_Reto_Final.mp4` (incluido en el .zip de entrega)
+- Video demostrativo: https://youtu.be/mQLq9g8ts5s
 
 ## Funcionalidades
 - Registro e inicio de sesión con JWT; sesión persistente en el navegador con cierre automático al expirar el token.
